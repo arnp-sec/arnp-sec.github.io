@@ -11,6 +11,9 @@
 {%- assign retro_dev = false -%}
 {%- if jekyll.environment != 'production' -%}{%- assign retro_dev = true -%}{%- endif -%}
 {%- capture retro_items -%}
+  {%- if retro.mascot and retro_files contains retro.mascot.src -%}
+    <img class="retro-mascot" src="{{ retro.mascot.src | relative_url }}" width="{{ retro.mascot.width }}" height="{{ retro.mascot.height }}" alt="{{ retro.mascot.alt }}" loading="lazy">
+  {%- endif -%}
   {%- for b in retro.badges -%}
     {%- assign b_path = '/assets/img/retro/badges/' | append: b.file -%}
     {%- if retro_files contains b_path -%}
@@ -24,13 +27,20 @@
 
   {%- if retro.counter.enabled -%}
     <span class="retro-counter">
-      {%- if retro_files contains retro.counter.src -%}
+      {%- if retro.counter.src and retro_files contains retro.counter.src -%}
         <span class="retro-badge"><img src="{{ retro.counter.src | relative_url }}" width="{{ retro.counter.width }}" height="{{ retro.counter.height }}" alt="Hit counter" loading="lazy"></span>
-      {%- elsif retro_dev -%}
+      {%- elsif retro_dev and retro.counter.src -%}
         <span class="retro-badge missing" data-label="counter.gif" title="missing: {{ retro.counter.src }}"></span>
       {%- endif -%}
       <span class="retro-counter-text">visitors: {{ retro.counter.hits }}</span>
     </span>
+  {%- endif -%}
+  {%- comment -%} Walker lane: fills the rest of the row; the character enters
+      from the right edge and walks left until it vanishes into the last badge. {%- endcomment -%}
+  {%- if retro.walker and retro_files contains retro.walker.src -%}
+    <div class="retro-walk-track" aria-hidden="true" style="height: {{ retro.walker.height }}px; --walker-w: {{ retro.walker.width }}px; --walker-dur: {{ retro.walker.duration | default: 18 }}s">
+      <img class="retro-walker" src="{{ retro.walker.src | relative_url }}" width="{{ retro.walker.width }}" height="{{ retro.walker.height }}" alt="{{ retro.walker.alt }}" loading="lazy">
+    </div>
   {%- endif -%}
 {%- endcapture -%}
 {%- assign retro_items = retro_items | strip -%}

@@ -147,6 +147,38 @@ $font-text: 'Courier New', ui-monospace, monospace;
     background-color: var(--code-bg);
   }
 
+  /* Teal-tuned syntax colours (replaces the theme's base16 amber/purple/green).
+     Structure = shades of teal, literals = one warm amber family, so code stays
+     scannable without fighting the frame. All >= 4.5:1 on --code-bg. */
+  .highlight {
+    color: var(--body);
+
+    /* comments */
+    .c, .ch, .cd, .cm, .c1, .cs { color: #6a8f8a; }
+    /* keywords */
+    .k, .kn, .kp, .kr, .kv, .kd, .kc, .ow, .sa { color: var(--accent); }
+    /* types, classes, namespaces, builtins, tags, attributes */
+    .kt, .nc, .nn, .nb, .bp, .nt, .na, .no { color: #8fe6db; }
+    /* preprocessor */
+    .cp, .cpf { color: #2fb8ab; }
+    /* function names */
+    .nf, .fm, .nx { color: #e8f4f2; }
+    /* strings */
+    .s, .sb, .sc, .dl, .sd, .s1, .s2, .sh, .sx, .sr, .ss { color: #e3c27e; }
+    /* escapes, interpolation, numbers */
+    .se, .si, .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: #f0a35e; }
+    /* operators, punctuation */
+    .o, .p, .pi { color: #9db6b3; }
+    /* shell prompt / output */
+    .gp { color: var(--accent); }
+    .go { color: var(--body); }
+    /* diffs, errors */
+    .gi { color: #7ee08f; background: none; }
+    .gd { color: #ff8b8b; background: none; }
+    .err { color: #ff8b8b; background: none; }
+    .gh { color: var(--accent); }
+  }
+
   #archives li:nth-child(odd) {
     background-image: none;
     background-color: var(--tile-ink);
@@ -155,7 +187,7 @@ $font-text: 'Courier New', ui-monospace, monospace;
 
 /* ---------- 2. De-modernize ----------
    Square corners, no shadows, no transitions or animations. The marquee
-   and the title cursor are excluded so they keep animating. */
+   the title cursor and the footer walker are excluded so they keep animating. */
 :root *,
 :root *::before,
 :root *::after {
@@ -165,7 +197,7 @@ $font-text: 'Courier New', ui-monospace, monospace;
   transition: none !important;
 }
 
-:root *:not(.marquee > span),
+:root *:not(.marquee > span):not(.retro-walker),
 :root *:not(.site-title)::after,
 :root *::before {
   animation: none !important;
@@ -208,6 +240,19 @@ body {
 
 footer {
   border-top: 2px ridge var(--border) !important;
+}
+
+/* Compact tail: Chirpy gives every tail block margin-top: 3rem and the
+   footer a fixed 5rem (6rem mobile) height for one line of text. */
+#tail-wrapper > .retro-strip {
+  margin-top: 2rem;
+}
+
+#tail-wrapper > footer {
+  height: auto !important;
+  margin-top: 0;
+  padding-top: 0.6rem !important;
+  padding-bottom: 0.6rem !important;
 }
 
 /* ---------- 4. CRT scanlines (fixed, click-through, faint) ---------- */
@@ -259,6 +304,7 @@ h1, h2, h3, h4, h5, h6,
 .site-subtitle,
 #sidebar .nav-link,
 #topbar,
+#topbar-title,
 #breadcrumb,
 .marquee,
 footer,
@@ -388,17 +434,41 @@ hr {
   border: 2px outset var(--border-hi);
 }
 
-div[class^='language-'],
-.highlighter-rouge > .highlight,
-.content pre {
+/* Code blocks: ONE sunken frame on the outer box. Rouge nests .highlight >
+   table > td > pre inside it, and none of those get a border of their own. */
+div[class^='language-'] {
   border: 2px inset var(--border) !important;
+}
+
+div[class^='language-'] .highlight,
+div[class^='language-'] table,
+div[class^='language-'] td,
+div[class^='language-'] pre {
+  border: 0 !important;
+}
+
+/* single quiet divider between line numbers and code */
+div[class^='language-'] td.rouge-gutter {
+  border-right: 1px solid var(--border) !important;
+}
+
+/* a bare <pre> that isn't a highlighted block */
+.content pre:not(div[class^='language-'] pre) {
+  border: 2px inset var(--border);
+}
+
+div[class^='language-'] .highlight {
+  scrollbar-color: var(--border) var(--code-bg);
+  scrollbar-width: thin;
 }
 
 .code-header {
   border-bottom: 1px solid var(--border);
 }
 
-.content :not(pre) > code,
+/* inline code only: Rouge wraps whole blocks in a <code> under .highlight
+   (not under <pre>), which must not get this border/padding */
+.content :not(pre):not(.highlight) > code,
 .content code.highlighter-rouge {
   border: 1px solid var(--border);
   padding: 0.05em 0.3em;
@@ -411,7 +481,7 @@ div[class^='language-'],
 #search-result-wrapper,
 .dropdown-menu,
 #toc-popup,
-.content table {
+.content table:not(.rouge-table) {
   border: 2px ridge var(--border) !important;
 }
 
@@ -475,16 +545,41 @@ div[class^='language-'],
   line-height: 1.6;
 }
 
+/* Bar around the marquee with a sprite at each end ("torches"). The bar takes
+   over the ridge border/background; the text scrolls between the sprites. */
+.marquee-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2px 0.4rem;
+  border-block: 2px ridge var(--border);
+  background: var(--panel-bg);
+}
+
+.marquee-bar .marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-block: 0;
+}
+
+.marquee-gif {
+  flex: 0 0 auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
 /* 5b. Gif divider: <hr class="retro-hr"> or {% raw %}{% include retro-hr.html %}{% endraw %}
-   Image: /assets/img/retro/divider.gif, tiled horizontally and scaled to the
-   hr height. A 2px teal line sits underneath, so a missing file still leaves
-   a plain divider. */
+   Image: /assets/img/retro/divider.gif (96x24 teal flame tile, generated by
+   tools/retro/make-flame-divider.py), tiled horizontally at native size.
+   A 2px teal base line sits underneath, so the flames rise from it and a
+   missing file still leaves a plain divider. Keep height = the gif's height. */
 hr.retro-hr {
-  height: 20px;
+  height: 24px;
   border: 0;
+  image-rendering: pixelated;
   background:
-    url('{{ "/assets/img/retro/divider.gif" | relative_url }}') center / auto 100% repeat-x,
-    linear-gradient(var(--border-hi), var(--border-hi)) center / 100% 2px no-repeat;
+    url('{{ "/assets/img/retro/divider.gif" | relative_url }}') left bottom / auto 100% repeat-x,
+    linear-gradient(var(--border-hi), var(--border-hi)) left bottom / 100% 2px no-repeat;
 }
 
 /* 5b. Footer badge strip + hit counter (markup: _includes/footer.html, data: _data/retro.yml) */
@@ -494,8 +589,7 @@ hr.retro-hr {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-top: 2rem;
-  padding: 0.75rem 0;
+  padding: 0.4rem 0;
   border-top: 2px ridge var(--border);
   color: var(--muted);
 }
@@ -537,6 +631,47 @@ hr.retro-hr {
   color: var(--muted);
 }
 
+/* Walker lane: fills the rest of the badge row. The druid (faces left)
+   enters from the lane's right edge, walks left and disappears behind the
+   lane's left edge, i.e. into the last badge, then the animation restarts
+   from the right, like a <marquee>. Width and duration come from
+   _data/retro.yml via inline custom properties. No hover pause: pausing
+   the movement leaves the gif stepping on the spot. */
+.retro-walk-track {
+  position: relative;
+  flex: 1 1 120px;
+  align-self: flex-end;
+  overflow: hidden;
+}
+
+.retro-walker {
+  position: absolute;
+  bottom: 0;
+  left: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  animation: retro-walk var(--walker-dur) linear infinite;
+}
+
+@keyframes retro-walk {
+  from { left: 100%; }
+  to   { left: calc(-1 * var(--walker-w)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-walker {
+    animation: none;
+    left: calc(50% - var(--walker-w) / 2);
+  }
+}
+
+.retro-mascot {
+  display: block;
+  width: 51px;
+  height: 76px;
+  margin-right: 0.75rem;
+}
+
 .retro-counter {
   display: inline-flex;
   align-items: center;
@@ -547,4 +682,83 @@ hr.retro-hr {
 .retro-counter-text {
   font-size: 1.1rem;
   color: var(--accent-dim);
+}
+
+#topbar-title {
+  font-size: 1.5rem !important;
+}
+
+/* ---------- XP Explorer "Address" bar (breadcrumb) ----------
+   CSS-only. The breadcrumb box holds the "Address" label (::before) and the
+   sunken field (::after, drawn behind the text with a pixel folder icon), so
+   the theme's overflow/ellipsis still works and nothing gets clipped.
+   "C:\ARNP\" drive prefix, backslash separators. Hidden on small screens by
+   the theme, as before. */
+$addr-label: 4.4rem;
+
+#breadcrumb {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 1rem;
+  padding: 0.15rem 0.6rem 0.15rem calc(#{$addr-label} + 1.7rem) !important;
+  color: var(--body) !important;
+  font-size: 1.2rem !important;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#breadcrumb::before {
+  content: 'Address';
+  position: absolute;
+  left: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+#breadcrumb::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: $addr-label;
+  right: 0;
+  border: 2px inset var(--border);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230e8f84' d='M1 3h5l2 2h7v8H1z'/%3E%3Cpath fill='%2319d9c7' d='M1 6h14v1H1z'/%3E%3C/svg%3E")
+      0.45rem center / 16px 16px no-repeat,
+    var(--code-bg);
+}
+
+#breadcrumb > span:first-child::before {
+  content: 'C:\\ARNP\\';
+  color: var(--muted);
+}
+
+/* inline-flex drops the whitespace text nodes the theme's markup leaves
+   around links (" Home "); the last span stays inline so the ellipsis works.
+   The -1ch margin cancels the space *between* spans (monospace: space = 1ch). */
+#breadcrumb span:not(:last-child) {
+  display: inline-flex;
+  margin-right: -1ch;
+}
+
+#breadcrumb span:not(:last-child)::after {
+  content: '\\' !important;
+  padding: 0 !important;
+  color: var(--muted);
+}
+
+#breadcrumb > span:only-child::after {
+  content: '\\';
+  color: var(--muted);
+}
+
+#search:focus-within {
+  border-color: var(--border-hi) !important;
 }

@@ -16,10 +16,10 @@ timezone: Asia/Tokyo
 
 title: "ARNP's Blog" # the main title
 
-tagline: Offensive security research & tradecraft # it will display as the subtitle
+tagline: Security research & offensive tradecraft # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  Vulnerability research, exploit development, and red team tradecraft — with the internals behind each.
+  Guides, tradecraft, and research across offensive security, reverse engineering, and systems internals.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
