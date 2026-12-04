@@ -1,0 +1,25 @@
+# Retro footer furniture, rendered by _includes/footer.html.
+# Every image is self-hosted under /assets/img/retro/. An <img> is only emitted
+# when its file exists: in local dev a missing file shows as an empty labelled
+# 88x31 slot, in production it's left out (so CI's html-proofer never fails).
+
+# Fake hit counter. Static, no backend.
+counter:
+  enabled: true
+  src: /assets/img/retro/counter.gif
+  width: 88
+  height: 31
+  hits: "0001337"
+
+# 88x31 buttons, shown left to right. Files go in /assets/img/retro/badges/.
+# `url` is optional. Leave it empty for a badge that isn't a link.
+badges:
+  - file: best-viewed-800x600.gif
+    alt: "Best viewed in 800x600"
+    url:
+  - file: webring.gif
+    alt: "Webring"
+    url:
+  - file: badge-generic.gif
+    alt: "Badge"
+    url:

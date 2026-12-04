@@ -1,0 +1,87 @@
+<!-- The Footer -->
+<!-- [ARNP] Overridden from Chirpy 7.6.0: only the .retro-strip block below was added. -->
+
+{%- comment -%}
+  An <img> is only emitted when its file exists, so missing gifs never break
+  the build (html-proofer in CI). In local dev a missing file shows as a
+  labelled empty slot; in production it's left out.
+{%- endcomment -%}
+{%- assign retro = site.data.retro -%}
+{%- assign retro_files = site.static_files | map: 'path' -%}
+{%- assign retro_dev = false -%}
+{%- if jekyll.environment != 'production' -%}{%- assign retro_dev = true -%}{%- endif -%}
+{%- capture retro_items -%}
+  {%- for b in retro.badges -%}
+    {%- assign b_path = '/assets/img/retro/badges/' | append: b.file -%}
+    {%- if retro_files contains b_path -%}
+      {%- if b.url -%}<a class="retro-badge" href="{{ b.url }}" target="_blank" rel="noopener">{%- else -%}<span class="retro-badge">{%- endif -%}
+      <img src="{{ b_path | relative_url }}" width="88" height="31" alt="{{ b.alt }}" loading="lazy">
+      {%- if b.url -%}</a>{%- else -%}</span>{%- endif -%}
+    {%- elsif retro_dev -%}
+      <span class="retro-badge missing" data-label="{{ b.file }}" title="missing: {{ b_path }}"></span>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if retro.counter.enabled -%}
+    <span class="retro-counter">
+      {%- if retro_files contains retro.counter.src -%}
+        <span class="retro-badge"><img src="{{ retro.counter.src | relative_url }}" width="{{ retro.counter.width }}" height="{{ retro.counter.height }}" alt="Hit counter" loading="lazy"></span>
+      {%- elsif retro_dev -%}
+        <span class="retro-badge missing" data-label="counter.gif" title="missing: {{ retro.counter.src }}"></span>
+      {%- endif -%}
+      <span class="retro-counter-text">visitors: {{ retro.counter.hits }}</span>
+    </span>
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign retro_items = retro_items | strip -%}
+{%- if retro_items != '' -%}
+  <div class="retro-strip" aria-label="Badges">{{ retro_items }}</div>
+{%- endif -%}
+
+<footer
+  aria-label="Site Info"
+  class="
+    d-flex flex-column justify-content-center text-muted
+    flex-lg-row justify-content-lg-between align-items-lg-center pb-lg-3
+  "
+>
+  <p>
+    {{- '©' }}
+    <time>{{ 'now' | date: '%Y' }}</time>
+
+    {% if site.social.links %}
+      <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>.
+    {% else %}
+      <em class="fst-normal">{{ site.social.name }}</em>.
+    {% endif %}
+
+    {% if site.data.locales[include.lang].copyright.brief %}
+      <span
+        data-bs-toggle="tooltip"
+        data-bs-placement="top"
+        title="{{ site.data.locales[include.lang].copyright.verbose }}"
+      >
+        {{- site.data.locales[include.lang].copyright.brief -}}
+      </span>
+    {% endif %}
+  </p>
+
+  <p>
+    {%- capture _platform -%}
+      <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a>
+    {%- endcapture -%}
+
+    {%- capture _theme -%}
+      <a
+        data-bs-toggle="tooltip"
+        data-bs-placement="top"
+        title="v{{ theme.version }}"
+        href="https://github.com/cotes2020/jekyll-theme-chirpy"
+        target="_blank"
+        rel="noopener"
+      >Chirpy</a>
+    {%- endcapture -%}
+
+    {{ site.data.locales[include.lang].meta | replace: ':PLATFORM', _platform | replace: ':THEME', _theme }}
+  </p>
+</footer>

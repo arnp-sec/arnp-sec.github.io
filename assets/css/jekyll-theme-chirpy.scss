@@ -1,0 +1,550 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ==========================================================================
+   ARNP: "90s hacker-underground" teal skin
+   Single override file for Chirpy 7.6. Everything above this line is the
+   theme's stock entry point. The retro look lives in the page chrome; body
+   text and code sit on solid dark panels.
+   ========================================================================== */
+
+$font-chrome: 'VT323', 'Courier New', ui-monospace, monospace;
+$font-text: 'Courier New', ui-monospace, monospace;
+
+/* ---------- 1. Palette, mapped onto Chirpy's color variables ----------
+   Uses the same selector as the theme's dark block (:root[data-bs-theme=dark])
+   so these come later and win. Plain :root keeps the palette tokens available
+   regardless. */
+:root,
+:root[data-bs-theme='dark'] {
+  --void-bg: #000000;
+  --tile-ink: #0c1413;
+  --panel-bg: #070d0e;
+  --code-bg: #04090a;
+  --body: #c6d6d4;
+  --muted: #5c7a77;
+  --accent: #19d9c7;
+  --accent-hot: #27fff0;
+  --accent-dim: #0e8f84;
+  --border: #115f59;
+  --border-hi: #1aa89b;
+}
+
+:root[data-bs-theme='dark'] {
+  color-scheme: dark;
+
+  /* Framework */
+  --main-bg: var(--panel-bg); /* panels, footer, search page, TOC fades */
+  --mask-bg: var(--void-bg);
+  --main-border-color: var(--border);
+
+  /* Common */
+  --text-color: var(--body);
+  --text-muted-color: var(--muted);
+  --text-muted-highlight-color: var(--body);
+  --heading-color: var(--accent);
+  --label-color: var(--muted);
+  --blockquote-border-color: var(--border-hi);
+  --blockquote-text-color: var(--body);
+  --link-color: var(--accent);
+  --link-underline-color: var(--accent-dim);
+  --button-bg: var(--panel-bg);
+  --btn-border-color: var(--border);
+  --btn-backtotop-color: var(--accent);
+  --btn-backtotop-border-color: var(--border-hi);
+  --card-header-bg: var(--code-bg);
+  --checkbox-color: var(--muted);
+  --checkbox-checked-color: var(--accent);
+  --img-bg: var(--code-bg);
+  --shimmer-bg: transparent;
+  --menu-bg: var(--panel-bg);
+  --menu-border-color: var(--border);
+  --menu-shadow-color: transparent;
+  --menu-active-color: var(--accent-hot);
+  --menu-highlight-bg: var(--tile-ink);
+
+  /* Sidebar */
+  --site-title-color: var(--accent);
+  --site-subtitle-color: var(--muted);
+  --sidebar-bg: var(--panel-bg);
+  --sidebar-border-color: var(--border);
+  --sidebar-muted-color: var(--muted);
+  --sidebar-active-color: var(--accent-hot);
+  --sidebar-hover-bg: var(--tile-ink);
+  --sidebar-btn-bg: var(--panel-bg);
+  --sidebar-btn-color: var(--accent-dim);
+  --avatar-border-color: var(--border-hi);
+
+  /* Topbar */
+  --topbar-bg: var(--panel-bg);
+  --topbar-text-color: var(--body);
+  --search-border-color: var(--border);
+  --search-icon-color: var(--accent-dim);
+  --input-focus-border-color: var(--border-hi);
+
+  /* Home */
+  --post-list-text-color: var(--body);
+  --btn-patinator-text-color: var(--body);
+  --btn-paginator-hover-color: var(--tile-ink);
+
+  /* Posts */
+  --toc-highlight: var(--accent-hot);
+  --toc-popup-border-color: var(--border);
+  --tag-hover: var(--tile-ink);
+  --tb-odd-bg: var(--code-bg);
+  --tb-even-bg: var(--panel-bg);
+  --tb-border-color: var(--border);
+  --footnote-target-bg: var(--accent-dim);
+  --btn-share-color: var(--muted);
+  --btn-share-hover-color: var(--accent);
+  --card-bg: var(--panel-bg);
+  --card-hover-bg: var(--tile-ink);
+  --card-shadow: none;
+  --kbd-wrap-color: var(--border);
+  --kbd-text-color: var(--body);
+  --kbd-bg-color: var(--code-bg);
+
+  /* Tags / categories / archives */
+  --tag-border: var(--border);
+  --tag-shadow: transparent;
+  --dash-color: var(--border);
+  --search-tag-bg: var(--code-bg);
+  --categories-border: var(--border);
+  --categories-hover-bg: var(--tile-ink);
+  --categories-icon-hover-color: var(--accent-hot);
+  --timeline-node-bg: var(--accent);
+  --timeline-color: var(--border);
+  --timeline-year-dot-color: var(--border-hi);
+
+  /* Code */
+  --language-border-color: var(--border);
+  --highlight-bg-color: var(--code-bg);
+  --highlighter-rouge-color: var(--body);
+  --highlight-lineno-color: var(--muted);
+  --inline-code-bg: var(--code-bg);
+  --code-color: var(--body);
+  --code-header-text-color: var(--muted);
+  --code-header-muted-color: var(--border);
+  --code-header-icon-color: var(--accent-dim);
+  --clipboard-checked-color: var(--accent-hot);
+  --filepath-text-color: var(--body);
+
+  /* The theme hard-codes these backgrounds inside its dark block */
+  .highlight,
+  .highlight .w,
+  .highlight .gh {
+    background-color: var(--code-bg);
+  }
+
+  #archives li:nth-child(odd) {
+    background-image: none;
+    background-color: var(--tile-ink);
+  }
+}
+
+/* ---------- 2. De-modernize ----------
+   Square corners, no shadows, no transitions or animations. The marquee
+   and the title cursor are excluded so they keep animating. */
+:root *,
+:root *::before,
+:root *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+}
+
+:root *:not(.marquee > span),
+:root *:not(.site-title)::after,
+:root *::before {
+  animation: none !important;
+}
+
+#topbar-wrapper,
+#search-result-wrapper,
+.dropdown-menu {
+  backdrop-filter: none !important;
+}
+
+/* ---------- 3. Frame: black void + faint 1px grid (no tile behind text) ---------- */
+body {
+  font-family: $font-text;
+  color: var(--body);
+  background-color: var(--void-bg);
+  background-image:
+    linear-gradient(var(--tile-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile-ink) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+}
+
+/* Content column on a SOLID panel */
+#main-wrapper > .container {
+  background-color: var(--panel-bg);
+  border-left: 2px ridge var(--border);
+  border-right: 2px ridge var(--border);
+}
+
+#sidebar {
+  background: var(--panel-bg);
+  border-right: 2px ridge var(--border) !important;
+}
+
+#topbar-wrapper {
+  background-color: var(--panel-bg);
+  border-bottom: 2px ridge var(--border);
+}
+
+footer {
+  border-top: 2px ridge var(--border) !important;
+}
+
+/* ---------- 4. CRT scanlines (fixed, click-through, faint) ---------- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgb(0 0 0 / 14%) 2px,
+    rgb(0 0 0 / 14%) 3px
+  );
+}
+
+/* ---------- 5. Typography ---------- */
+
+/* Readable mono for body text and code */
+.content,
+.post-content,
+.post-preview,
+.card-text,
+input,
+textarea {
+  font-family: $font-text;
+}
+
+.content {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+code,
+pre,
+kbd,
+samp,
+.highlight,
+.highlighter-rouge {
+  font-family: $font-text !important;
+}
+
+/* VT323 for the chrome. It's a pixel font with a small x-height, so sizes
+   go up and weight stays at 400 (it has no bold, and faux-bold looks bad). */
+h1, h2, h3, h4, h5, h6,
+.site-title,
+.site-subtitle,
+#sidebar .nav-link,
+#topbar,
+#breadcrumb,
+.marquee,
+footer,
+.retro-strip,
+.post-tag,
+.tag,
+#toc-wrapper,
+.toc-header,
+.panel-heading,
+#access-lastmod,
+#access-tags,
+.page-link,
+.post-meta,
+.categories .card-header,
+.code-header,
+#search-results h3 {
+  font-family: $font-chrome !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 2.05rem; }
+h3 { font-size: 1.7rem; }
+h4 { font-size: 1.45rem; }
+h5, h6 { font-size: 1.25rem; }
+
+.post-preview h1,
+.card-title {
+  font-size: 1.7rem !important;
+}
+
+#sidebar .site-title {
+  font-size: 2.3rem !important;
+  line-height: 1.1;
+}
+
+#sidebar .site-subtitle {
+  font-size: 1.2rem !important;
+  font-style: normal !important;
+}
+
+#sidebar .nav-link span {
+  font-size: 1.35rem !important;
+  letter-spacing: 0.08em;
+}
+
+#sidebar .nav-link i {
+  font-size: 1rem !important;
+}
+
+/* Side panel (recently updated / trending tags / TOC): theme sizes are
+   sized for a sans-serif and too small in VT323 */
+#panel-wrapper .panel-heading,
+#toc-wrapper .toc-header {
+  font-size: 1.3rem !important;
+}
+
+#panel-wrapper .content,
+#panel-wrapper .post-tag,
+#toc-wrapper,
+#toc-wrapper ul {
+  font-size: 1.1rem !important;
+}
+
+.post-preview .post-meta,
+.post-tail-wrapper,
+.post-tail-wrapper .post-meta {
+  font-size: 1.1rem !important;
+}
+
+#breadcrumb,
+footer,
+.post-meta {
+  font-size: 1.15rem !important;
+}
+
+/* Blinking block cursor after the site title */
+#sidebar .site-title::after {
+  content: '\2588';
+  margin-left: 0.15em;
+  color: var(--accent);
+  animation: retro-blink 1.06s steps(1, end) infinite;
+}
+
+@keyframes retro-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .site-title::after {
+    animation: none;
+  }
+}
+
+/* ---------- 6. Links: bright teal only on links, headings, borders ---------- */
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-hot);
+}
+
+.content a:visited,
+.post-preview a:visited {
+  color: var(--accent-dim);
+}
+
+#sidebar .nav-item.active .nav-link,
+#sidebar .nav-link:hover {
+  color: var(--accent-hot);
+}
+
+/* ---------- 7. Beveled borders ---------- */
+hr {
+  height: 0;
+  margin: 2rem 0;
+  border: 0;
+  border-top: 2px ridge var(--border-hi);
+  background: none;
+  opacity: 1;
+  color: var(--border-hi);
+}
+
+#sidebar #avatar {
+  border: 2px outset var(--border-hi);
+}
+
+div[class^='language-'],
+.highlighter-rouge > .highlight,
+.content pre {
+  border: 2px inset var(--border) !important;
+}
+
+.code-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.content :not(pre) > code,
+.content code.highlighter-rouge {
+  border: 1px solid var(--border);
+  padding: 0.05em 0.3em;
+}
+
+.post-preview,
+.card,
+.categories.card,
+.list-group-item,
+#search-result-wrapper,
+.dropdown-menu,
+#toc-popup,
+.content table {
+  border: 2px ridge var(--border) !important;
+}
+
+.content blockquote {
+  border-left: 3px ridge var(--border-hi) !important;
+}
+
+.post-tag,
+.tag {
+  border: 1px outset var(--border) !important;
+  background: var(--code-bg) !important;
+}
+
+.post-tag:hover,
+.tag:hover {
+  border-color: var(--border-hi) !important;
+  color: var(--accent-hot) !important;
+}
+
+#search {
+  border: 2px inset var(--border) !important;
+  background: var(--code-bg);
+}
+
+.btn,
+.page-link,
+#back-to-top,
+#sidebar-trigger,
+#search-trigger,
+.post-navigation .btn {
+  border: 2px outset var(--border) !important;
+  background-color: var(--panel-bg) !important;
+}
+
+.btn:active,
+.page-link:active,
+.page-item.active .page-link {
+  border-style: inset !important;
+  border-color: var(--border-hi) !important;
+  color: var(--accent-hot) !important;
+}
+
+/* Single dark theme: theme_mode: dark already removes the toggle; belt-and-braces */
+#mode-toggle {
+  display: none !important;
+}
+
+/* ==========================================================================
+   RETRO FURNITURE (Step 5)
+   ========================================================================== */
+
+/* 5a. Marquee (markup: _includes/retro-marquee.html, via _includes/topbar.html) */
+.marquee{overflow:hidden;white-space:nowrap;border-block:2px ridge var(--border);background:var(--panel-bg)}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 18s linear infinite;color:var(--accent)}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.marquee:hover span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.marquee span{animation:none;padding-left:0}}
+
+.marquee {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+/* 5b. Gif divider: <hr class="retro-hr"> or {% raw %}{% include retro-hr.html %}{% endraw %}
+   Image: /assets/img/retro/divider.gif, tiled horizontally and scaled to the
+   hr height. A 2px teal line sits underneath, so a missing file still leaves
+   a plain divider. */
+hr.retro-hr {
+  height: 20px;
+  border: 0;
+  background:
+    url('{{ "/assets/img/retro/divider.gif" | relative_url }}') center / auto 100% repeat-x,
+    linear-gradient(var(--border-hi), var(--border-hi)) center / 100% 2px no-repeat;
+}
+
+/* 5b. Footer badge strip + hit counter (markup: _includes/footer.html, data: _data/retro.yml) */
+.retro-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2rem;
+  padding: 0.75rem 0;
+  border-top: 2px ridge var(--border);
+  color: var(--muted);
+}
+
+.retro-badge {
+  display: inline-block;
+  position: relative;
+  width: 88px;
+  height: 31px;
+  line-height: 0;
+  border-bottom: 0 !important; /* no link underline on badges */
+}
+
+.retro-badge img {
+  display: block;
+  width: 88px;
+  height: 31px;
+  image-rendering: pixelated;
+}
+
+/* Missing file: show an empty beveled slot with its label */
+.retro-badge.missing {
+  border: 1px outset var(--border) !important;
+  background: var(--code-bg);
+}
+
+.retro-badge.missing::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--muted);
+}
+
+.retro-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 0.75rem;
+}
+
+.retro-counter-text {
+  font-size: 1.1rem;
+  color: var(--accent-dim);
+}

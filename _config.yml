@@ -16,10 +16,10 @@ timezone: Asia/Tokyo
 
 title: "ARNP's Blog" # the main title
 
-tagline: 'A blog about offensive security and a journey to red teaming.' # it will display as the subtitle
+tagline: Offensive security research & tradecraft # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  A blog about offensive security and a journey to red teaming.
+  Vulnerability research, exploit development, and red team tradecraft — with the internals behind each.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -34,15 +34,16 @@ twitter:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  # name: your_full_name
+  name: ARNP
   # email: example@domain.com # change to your email address
-  # links:
-  # The first element serves as the copyright owner's link
-  # - https://twitter.com/username # change to your Twitter homepage
-  # - https://github.com/username # change to your GitHub homepage
-  # Uncomment below to add more social links
-  # - https://www.facebook.com/username
-  # - https://www.linkedin.com/in/username
+  fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
+  links:
+    # The first element serves as the copyright owner's link
+    - https://github.com/arnp-sec # change to your GitHub homepage
+    # - https://twitter.com/username # change to your Twitter homepage
+    # Uncomment below to add more social links
+    # - https://www.facebook.com/username
+    # - https://www.linkedin.com/in/username
 
 # Site Verification Settings
 webmaster_verifications:
@@ -107,6 +108,16 @@ social_preview_image: # string, local or CORS resources
 # boolean type, the global switch for TOC in posts.
 toc: true
 
+actions:
+  # Display "Edit this post" action on each post page to encourage contributions.
+  edit_post:
+    enabled: false # set to true to display the "Edit this post" action.
+    url: "" # repository base URL, e.g. https://github.com/cotes2020/jekyll-theme-chirpy/edit/master
+    # Use dynamic or static URL for the edit link.
+    # If `static_url` is false, the post's path will be appended to the `url` above as the final edit link.
+    # Set to true if the URL should remain unchanged, which means each post will share the same edit link.
+    static_url: false # [ true | false ]
+
 comments:
   # Global switch for the post-comment system. Keeping it empty means disabled.
   provider: # [disqus | utterances | giscus]
@@ -150,7 +161,7 @@ pwa:
 paginate: 10
 
 # The base URL of your site
-# baseurl: ""
+baseurl: ""
 
 # ------------ The following options are not recommended to be modified ------------------
 
