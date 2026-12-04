@@ -1,0 +1,10 @@
+{%- assign mg = site.data.retro.marquee_gif -%}
+{%- assign mg_files = site.static_files | map: 'path' -%}
+{%- if mg and mg_files contains mg.src -%}
+  {%- capture mg_img -%}<img class="marquee-gif" src="{{ mg.src | relative_url }}" width="{{ mg.width }}" height="{{ mg.height }}" alt="" aria-hidden="true">{%- endcapture -%}
+{%- endif -%}
+<div class="marquee-bar">
+  {{- mg_img -}}
+  <div class="marquee"><span>Welcome to ARNP's blog&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+  {{- mg_img -}}
+</div>
